@@ -28,12 +28,3 @@ After which, create a PR in this repo to merge "release" to "master", then ask s
 5. `milla setup`
 6. Make sure the remote "origin" is `git@github.com:line/line-bot-sdk-perl.git`. This is needed by `milla`
 
-# Checklist
-
-These steps produces a tarball named like 
-
-- https://metacpan.org/pod/LINE::Bot::API
-- https://metacpan.org/pod/LINE::Bot::API
-
-
-
