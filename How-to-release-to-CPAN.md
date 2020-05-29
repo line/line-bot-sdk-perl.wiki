@@ -23,7 +23,7 @@ Then, on [Github Release Tab](https://github.com/line/line-bot-sdk-perl/releases
 
 # Dry-run
 
-`milll release` does a lot o leg work, roughly these:
+`milll release` does a lot of leg work, roughly these:
 
 1. Promp for the version number (usually current version number + 0.01, but this can be arbitrary)
 2. Alter the version sting in .pm files
