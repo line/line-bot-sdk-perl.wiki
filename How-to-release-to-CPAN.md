@@ -1,23 +1,16 @@
-
 # Cheatsheet
 
 If all preparation described below is done, run these commands:
 
 ```bash
-git checkout release master
+git checkout release
+git merge master
 milla release
 git push -u origin release
 git push --tags
 ```
 
-Than, create a new "release" item on Github with the newly-pushed tag here: https://github.com/line/line-bot-sdk-perl/releases. The content of this new release item should be the change log.
-
-`milll release` does all the leg work and it'll prompt you for:
-
-1. The next version number (usually current version number + 0.01)
-2. Confirmation to really upload to CPAN or not.
-
-After which, create a PR in this repo to merge "release" to "master", then ask someone to merge.
+Then, on [Github Release Tab](https://github.com/line/line-bot-sdk-perl/releases), create a new "release" item with the newly-pushed tag. Paste the latest Change log as content.
 
 # Preparation
 
@@ -26,5 +19,23 @@ After which, create a PR in this repo to merge "release" to "master", then ask s
 3. Permission to create PR in the repo https://github.com/line/line-bot-sdk-perl/
 4. `cpm install -g Dist::Milla`
 5. `milla setup`
-6. Make sure the remote "origin" is `git@github.com:line/line-bot-sdk-perl.git`. This is needed by `milla`
+6. Make sure the git remote named "origin" is exactly `git@github.com:line/line-bot-sdk-perl.git`. This is needed by `milla`
 
+# Dry-run
+
+`milll release` does a lot o leg work, roughly these:
+
+1. Promp for the version number (usually current version number + 0.01, but this can be arbitrary)
+2. Alter the version sting in .pm files
+3. Re-generate all the CPAN meta-data in `MANIFEST`, `META.json`, `META.yml`, `README`
+4. Build the tarball "tar.gz" with some generated "author tests" an run the test suite with "mill test"
+5. Commit the changes of meta-data to git repo
+6. Tag the latest status with the given version number
+7. `git push origin --tags` -- push the current branch as well as the new tags to remote.
+8. Actually upload new tarball to CPAN after user confirmed on pmopt.
+
+When in doubt or trouble, you many want to examine the generate tarball without uploading it to CPAN. There are two options.
+
+The first is running `milla build` -- this generate a tarball without altering version number
+
+The second is by running `FAKE_RELEASE=1 milla release` -- this will run from step 1 to 7 -- but not 8. It'll  produce a new tarball while also commit the machine-generated changes as well as push the new tags as the side-effect. If you exaime the tarball and decided not to upload it to CPAN, you'll also ned to delete the new git tags from both local and remote.
