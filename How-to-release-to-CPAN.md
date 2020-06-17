@@ -6,8 +6,6 @@ If all preparation described below is done, run these commands:
 git checkout release
 git merge master
 milla release
-git push -u origin release
-git push --tags
 ```
 
 Then, on [Github Release Tab](https://github.com/line/line-bot-sdk-perl/releases), create a new "release" item with the newly-pushed tag. Paste the latest Change log as content.
