@@ -17,7 +17,7 @@ Then, on [Github Release Tab](https://github.com/line/line-bot-sdk-perl/releases
 1. Permission to create PR in the repo https://github.com/line/line-bot-sdk-perl/
 2. PAUSE account and co-maintainer permission of the distribution LINE-Bot-API
 3. Permission to create PR in the repo https://github.com/line/line-bot-sdk-perl/
-4. `cpm install -g Dist::Milla`
+4. `cpm install -g Dist::Milla LWP::Protocol::https`
 5. `milla setup`
 6. Make sure the git remote named "origin" is exactly `git@github.com:line/line-bot-sdk-perl.git`. This is needed by `milla`
 
