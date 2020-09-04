@@ -30,7 +30,7 @@ Then, on [Github Release Tab](https://github.com/line/line-bot-sdk-perl/releases
 5. Commit the changes of meta-data to git repo
 6. Tag the latest status with the given version number
 7. `git push origin --tags` -- push the current branch as well as the new tags to remote.
-8. Actually upload new tarball to CPAN after user confirmed on pmopt.
+8. Actually upload new tarball to CPAN after user confirmed on prompt.
 
 When in doubt or trouble, you many want to examine the generate tarball without uploading it to CPAN. There are two options.
 
