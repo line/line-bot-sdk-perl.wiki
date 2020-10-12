@@ -3,7 +3,9 @@
 1. Permission to create PR in the repo https://github.com/line/line-bot-sdk-perl/
 2. PAUSE account and co-maintainer permission of the distribution LINE-Bot-API
 3. `cpanm -nq App::cpm`
+    - (sudo if it is required.)
 4. `cpm install -g Dist::Milla LWP::Protocol::https Dist::Zilla::Plugin::Test::Perl::Critic Test::Pod JSON::XS Furl::HTTP Test2::V0`
+    - (sudo if it is required, too.)
 5. `milla setup`
    - It will ask you license and copyright holder, but they will be overwritten by `dist.ini`
 6. Make sure the git remote named "origin" is exactly `git@github.com:line/line-bot-sdk-perl.git`. This is needed by `milla`
