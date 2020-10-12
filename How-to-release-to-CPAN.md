@@ -1,27 +1,29 @@
-# Cheatsheet
-
-If all preparation described below is done, run these commands:
-
-```bash
-git checkout release
-git merge master
-milla release
-```
-
-Then, on [Github Release Tab](https://github.com/line/line-bot-sdk-perl/releases), create a new "release" item with the newly-pushed tag. Paste the latest Change log as content.
-
 # Preparation
 
 1. Permission to create PR in the repo https://github.com/line/line-bot-sdk-perl/
 2. PAUSE account and co-maintainer permission of the distribution LINE-Bot-API
-3. Permission to create PR in the repo https://github.com/line/line-bot-sdk-perl/
-4. `cpm install -g Dist::Milla LWP::Protocol::https Dist::Zilla::Plugin::Test::Perl::Critic Test::Pod`
+3. `cpanm -nq App::cpm`
+4. `cpm install -g Dist::Milla LWP::Protocol::https Dist::Zilla::Plugin::Test::Perl::Critic Test::Pod JSON::XS Furl::HTTP Test2::V0`
 5. `milla setup`
+   - It will ask you license and copyright holder, but they will be overwritten by `dist.ini`
 6. Make sure the git remote named "origin" is exactly `git@github.com:line/line-bot-sdk-perl.git`. This is needed by `milla`
+
+# Cheatsheet
+
+If all preparation described above is done, run these commands:
+
+```bash
+git checkout release # it may requires -b
+git merge master
+milla release
+```
+
+- Then, on [Github Release Tab](https://github.com/line/line-bot-sdk-perl/releases), create a new "release" item with the newly-pushed tag. Paste the latest Change log as content.
+- And create a P-R from release to master.
 
 # Dry-run
 
-`milll release` does a lot of leg work, roughly these:
+`milla release` does a lot of leg work, roughly these:
 
 1. Promp for the version number (usually current version number + 0.01, but this can be arbitrary)
 2. Alter the version sting in .pm files
